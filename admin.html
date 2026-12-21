@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Panel kittycloseth</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#fffafd;color:#684b5a;max-width:680px;margin:auto;padding:18px}
+h1{color:#a75e80;font-size:1.4rem}input{width:100%;padding:11px;margin:6px 0;border:1px solid #ebd2df;border-radius:12px;font:inherit}
+button{border:0;border-radius:99px;padding:8px 13px;background:#d989ad;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:2px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;background:#fff;border:1px solid #f2dce7;border-radius:16px;padding:12px;margin:8px 0}
+.st{font-size:.85rem;padding:4px 10px;border-radius:99px;background:#fdf1f6}.st.espera{background:#fff0c9}.st.señada{background:#d9f0df}.st.vendida{background:#e4e4e4}
+button.alt{background:#fff;color:#a75e80;border:1px solid #f0cfdd}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head><body>
+<h1>Panel kittycloseth 🎀</h1>
+<p id="msg"></p>
+<div id="login"><input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><button id="go">Entrar</button></div>
+<div id="panel" hidden><button class="alt" id="out">Salir</button><p><small>Cuando verifiques la transferencia, tocá <b>Señada</b>. Si no transfirió o hubo un error, tocá <b>Liberar</b>. Las prendas en espera se liberan solas al vencer el tiempo.</small></p><div id="list"></div></div>
+<script>
+const FIREBASE_CONFIG= {
+  apiKey: "AIzaSyBJbuEL8J1WcAVSqdtGgeH9qqVzB_9KB9c",
+  authDomain: "kittycloseth-a4d27.firebaseapp.com",
+  projectId: "kittycloseth-a4d27",
+  storageBucket: "kittycloseth-a4d27.firebasestorage.app",
+  messagingSenderId: "635124286231",
+  appId: "1:635124286231:web:0bc55b70d2d71ede122d52",
+  measurementId: "G-PN7MSHXH9L"
+}; // ← el mismo firebaseConfig que en index.html
+// Mantené esta lista igual a la de index.html: [id, nombre]
+const PRENDAS=[[1,'Baby tee Moñito'],[2,'Falda plisada rosa'],[3,'Cardigan corazones'],[4,'Buzo oversize nube'],[5,'Medias altas con moño'],[6,'Short de jean'],[7,'Vestido vichy'],[8,'Set de scrunchies']];
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(!FIREBASE_CONFIG||!window.firebase){$('#msg').textContent='Falta pegar FIREBASE_CONFIG en este archivo.'}else{
+firebase.initializeApp(FIREBASECONFIG);const auth=firebase.auth(),db=firebase.firestore();let estados={};
+$('#go').onclick=()=>auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value).catch(e=>$('#msg').textContent='No pude entrar: '+e.code);
+$('#out').onclick=()=>auth.signOut();
+auth.onAuthStateChanged(u=>{$('#login').hidden=!!u;$('#panel').hidden=!u;if(u){$('#msg').textContent='';db.collection('prendas').onSnapshot(s=>{estados={};s.docs.forEach(d=>estados[d.id]=d.data());draw()},e=>$('#msg').textContent='Error: '+e.code)}});
+function draw(){$('#list').innerHTML=PRENDAS.map(([id,n])=>{const d=estados[id]||{estado:'disponible'};let e=d.estado,x='';
+if(e==='espera'){const m=Math.round((d.holdUntil-Date.now())/60000);if(m<=0)e='disponible';else x=` · ${esc(d.holdName||'')} · ${m} min`}
+return `<div class="row"><b>${esc(n)}</b><span class="st ${e}">${e}${x}</span><span><button class="alt" data-i="${id}" data-e="disponible">Liberar</button><button data-i="${id}" data-e="señada">Señada</button><button data-i="${id}" data-e="vendida">Vendida</button></span></div>`}).join('')}
+$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;db.collection('prendas').doc(b.dataset.i).set({estado:b.dataset.e,holdUntil:null,holdBy:null,holdName:null}).catch(err=>alert('No se pudo guardar: '+err.code))};
+setInterval(()=>{if(!$('#panel').hidden)draw()},30000)}
+</script></body></html>
