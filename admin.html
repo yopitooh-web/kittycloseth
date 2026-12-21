@@ -18,7 +18,7 @@ button.alt{background:#fff;color:#a75e80;border:1px solid #f0cfdd}
 <div id="login"><input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><button id="go">Entrar</button></div>
 <div id="panel" hidden><button class="alt" id="out">Salir</button><p><small>Cuando verifiques la transferencia, tocá <b>Señada</b>. Si no transfirió o hubo un error, tocá <b>Liberar</b>. Las prendas en espera se liberan solas al vencer el tiempo.</small></p><div id="list"></div></div>
 <script>
-const FIREBASE_CONFIG= {
+const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBJbuEL8J1WcAVSqdtGgeH9qqVzB_9KB9c",
   authDomain: "kittycloseth-a4d27.firebaseapp.com",
   projectId: "kittycloseth-a4d27",
@@ -26,13 +26,14 @@ const FIREBASE_CONFIG= {
   messagingSenderId: "635124286231",
   appId: "1:635124286231:web:0bc55b70d2d71ede122d52",
   measurementId: "G-PN7MSHXH9L"
-}; // ← el mismo firebaseConfig que en index.html
+};
+// ← el mismo firebaseConfig que en index.html
 // Mantené esta lista igual a la de index.html: [id, nombre]
 const PRENDAS=[[1,'Baby tee Moñito'],[2,'Falda plisada rosa'],[3,'Cardigan corazones'],[4,'Buzo oversize nube'],[5,'Medias altas con moño'],[6,'Short de jean'],[7,'Vestido vichy'],[8,'Set de scrunchies']];
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 if(!FIREBASE_CONFIG||!window.firebase){$('#msg').textContent='Falta pegar FIREBASE_CONFIG en este archivo.'}else{
-firebase.initializeApp(FIREBASECONFIG);const auth=firebase.auth(),db=firebase.firestore();let estados={};
+firebase.initializeApp(FIREBASE_CONFIG);const auth=firebase.auth(),db=firebase.firestore();let estados={};
 $('#go').onclick=()=>auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value).catch(e=>$('#msg').textContent='No pude entrar: '+e.code);
 $('#out').onclick=()=>auth.signOut();
 auth.onAuthStateChanged(u=>{$('#login').hidden=!!u;$('#panel').hidden=!u;if(u){$('#msg').textContent='';db.collection('prendas').onSnapshot(s=>{estados={};s.docs.forEach(d=>estados[d.id]=d.data());draw()},e=>$('#msg').textContent='Error: '+e.code)}});
