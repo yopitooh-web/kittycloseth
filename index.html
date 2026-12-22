@@ -38,19 +38,50 @@ footer{margin-top:70px;padding:32px 20px;text-align:center;background:#fff4f8;bo
 .pay-tag{display:inline-block;background:var(--pink);color:var(--rose-dark);font-weight:900;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:6px 12px;margin-bottom:10px}.alias-box{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff8fb;border:1px dashed var(--pink2);border-radius:16px;padding:12px 14px;margin:12px 0}.alias-box small{display:block;color:var(--muted)}.alias-box b{font-size:1.15rem;color:var(--rose-dark);word-break:break-all}.pay-steps{padding-left:20px;color:var(--muted);line-height:1.8;font-size:.9rem}.pay .btn{padding:10px 16px}
 .product.taken .product-art{opacity:.55;filter:grayscale(.5)}.product.taken .unique{background:var(--rose);color:#fff}
 .modal-art.has-img{height:auto;display:block}.modal-art.has-img #galMain,.modal-art.has-img>img{width:100%;height:260px;object-fit:cover;display:block}.gthumbs{display:flex;gap:6px;padding:6px;overflow-x:auto;background:#fff4f8}.gthumbs img{width:54px!important;height:54px!important;object-fit:cover;border-radius:10px;cursor:pointer;flex:none}
+
+/* Más presencia de Hello Kitty: todos los sprites salen de las imágenes originales compartidas. */
+.brand img{width:52px;height:46px;filter:drop-shadow(0 3px 2px #e9b8ce88)}
+.hero-art .d-kitty-brown{width:76px;height:66px;left:2%;top:7%;transform:rotate(-9deg);animation:float 3.2s ease-in-out infinite .25s}
+.hero-art .d-kitty-glasses{width:78px;height:64px;right:1%;bottom:1%;transform:rotate(8deg);animation:float 3.5s ease-in-out infinite .7s}
+.section-head h2{display:inline-flex;align-items:center;vertical-align:middle}
+.section-kitty{display:inline-block;vertical-align:middle;width:54px;height:48px;object-fit:contain;image-rendering:pixelated;margin-left:9px;filter:drop-shadow(0 3px 3px #d9a7bf55);animation:kittySway 4s ease-in-out infinite}
+.panel h3{display:flex;align-items:center;gap:9px}
+.panel-kitty{width:42px;height:38px;object-fit:contain;image-rendering:pixelated;flex:none;filter:drop-shadow(0 2px 2px #d9a7bf55)}
+.product-art{isolation:isolate}
+.product-kitty-sticker{position:absolute;z-index:2;right:7px;bottom:7px;width:43px;height:39px;object-fit:contain;padding:3px;border:1px solid #f0d5e2;border-radius:12px;background:#ffffffdf;image-rendering:pixelated;filter:drop-shadow(0 2px 3px #b98aa544);animation:kittyPeek 4.8s ease-in-out infinite}
+.review-sticker{display:inline-block;width:44px;height:40px;object-fit:contain;vertical-align:middle;margin:0 2px;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #c997b555)}
+.sticker-picker{max-height:220px;overflow:auto}
+.sticker{display:grid;place-items:center;gap:2px;min-width:57px;min-height:60px;color:#987789;font-size:.67rem;font-weight:900;padding:5px}
+.sticker img{width:43px;height:38px;object-fit:contain;image-rendering:pixelated}
+.footer-kitty-stickers{display:flex;align-items:center;justify-content:center;gap:15px;margin:0 auto 13px;flex-wrap:wrap}
+.footer-kitty-stickers img{width:57px;height:50px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 3px #d9a7bf55);animation:kittySway 4.5s ease-in-out infinite}
+.footer-kitty-stickers img:nth-child(2n){animation-delay:.6s}
+.footbrand{display:flex;align-items:center;justify-content:center;gap:9px}
+.footbrand img{width:46px;height:40px;object-fit:contain;image-rendering:pixelated}
+.mascot{transform-origin:bottom center}
+.mascot img{transition:filter .2s;image-rendering:pixelated}
+.mascot:hover img{filter:drop-shadow(0 0 8px #eeb5d0)}
+.bubble{width:205px;line-height:1.45;border:2px solid #edc6d9;color:#765466}
+.bubble:before{content:'🎀';position:absolute;right:9px;top:-13px;font-size:15px;background:#fff;border-radius:50%;padding:1px 3px}
+@keyframes kittySway{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+@keyframes kittyPeek{0%,85%,100%{transform:translateY(0) rotate(0)}90%{transform:translateY(-5px) rotate(-7deg)}95%{transform:translateY(0) rotate(7deg)}}
+@media(pointer:fine){a,button,label{cursor:inherit}}
+@media(max-width:800px){.hero-art .d-kitty-brown{left:12%;top:0}.hero-art .d-kitty-glasses{right:12%;bottom:0}.section-kitty{width:45px;height:41px}}
+@media(max-width:520px){.product-kitty-sticker{width:35px;height:33px}.section-kitty{width:40px;height:37px}.panel-kitty{width:36px;height:33px}.footer-kitty-stickers{gap:8px}.footer-kitty-stickers img{width:46px;height:42px}}
+
 </style></head>
 <body><div class="topline"></div>
 <header><div class="nav"><a class="brand" href="#inicio"><img id="logoKitty" alt="Hello Kitty pixel art">kittycloseth</a><button class="menu" id="menuBtn" aria-label="Abrir menú">☰</button><nav id="navLinks"><a href="#prendas">Prendas</a><a href="#carrito">Carrito</a><a href="#resenas">Reseñas</a><a href="#como">Cómo reservar</a><a href="#pagos">Cómo pagar</a><a class="nav-ig" href="https://www.instagram.com/kittyclosetth/" target="_blank" rel="noopener">Instagram ↗</a></nav></div></header>
 <main>
 <section class="hero" id="inicio"><div><span class="eyebrow">✿ Segunda mano · prendas únicas</span><h1>Un closet<br>lleno de <span>ternura</span></h1><p>Prenditas elegidas con amor, esperando encontrar un nuevo hogar. Cada pieza es única: mirá sus detalles y medidas antes de reservarla. 🎀</p><div class="actions"><a class="btn" href="#prendas">Ver prendas <span>♡</span></a><a class="btn soft" href="https://www.instagram.com/kittyclosetth/" target="_blank" rel="noopener">Nuestro Instagram ↗</a></div></div>
-<div class="hero-art"><span class="spark s1">✧</span><span class="spark s2">♡</span><span class="spark s3">✿</span><img class="decor d-princess" id="princess" alt=""><img class="decor d-cupcake" id="cupcake" alt=""><img class="decor d-melody" id="melody" alt=""><img class="hero-kitty" id="heroKitty" alt="Hello Kitty pixel art, tocame para saludar"></div></section>
+<div class="hero-art"><span class="spark s1">✧</span><span class="spark s2">♡</span><span class="spark s3">✿</span><img class="decor d-princess" id="princess" alt=""><img class="decor d-cupcake" id="cupcake" alt=""><img class="decor d-melody" id="melody" alt=""><img class="decor d-kitty-brown" id="kittyBrown" alt=""><img class="decor d-kitty-glasses" id="kittyGlasses" alt=""><img class="hero-kitty" id="heroKitty" alt="Hello Kitty pixel art, tocame para saludar"></div></section>
 <section class="section" id="prendas"><div class="section-head"><div><span class="kicker">Elegí tu favorita</span><h2>Prenditas disponibles</h2><p>Una de cada una, como los tesoritos que son.</p></div></div><div class="notice">🎀 Como son prendas de segunda mano, cada artículo tiene un talle y medidas propias. No hay selector de talle ni unidades repetidas: revisá la ficha de cada prenda antes de reservar. Las prendas marcadas como señadas ya tienen dueña 💗</div><div class="filters" id="filters"></div><div class="products" id="products"></div></section>
 <section class="section" id="carrito"><div class="section-head"><div><span class="kicker">Tu selección</span><h2>Mi carrito</h2><p>Revisá tus prendas antes de enviar la reserva.</p></div></div><div class="two-col"><div class="panel"><h3>♡ Tus prendas</h3><div id="cartItems"></div><div class="total"><span>Total</span><strong id="total">$0</strong></div><div class="total" style="padding-top:0"><span>Seña mínima (<span id="senaPct"></span> por prenda)</span><strong id="sena" style="font-size:1.15rem">$0</strong></div></div><div class="panel"><h3>💌 Reservá por WhatsApp</h3><label for="customerName">Tu nombre</label><input id="customerName" type="text" placeholder="¿Cómo te llamás?"><label for="customerNote">Nota (opcional)</label><textarea id="customerNote" rows="3" placeholder="Podés consultar por retiro, entrega o cualquier detalle..."></textarea><button class="btn reserve" id="reserveBtn">Enviar reserva por WhatsApp ↗</button><p class="hint">La reserva se envía directamente al WhatsApp de Kittycloseth. La disponibilidad se confirma por mensaje; agregar al carrito no aparta la prenda. <b id="holdMsg"></b></p></div></div></section>
 <section class="section" id="resenas"><div class="section-head"><div><span class="kicker">Palabras bonitas</span><h2>Lo que cuentan las clientas</h2><p>Tu experiencia también forma parte de Kittycloseth.</p></div><div id="average" class="size"></div></div><div class="two-col"><div class="panel"><h3>♡ Reseñas de la comunidad</h3><div id="reviewsList"></div></div><div class="panel"><h3>Dejá tu reseña ✿</h3><label for="reviewName">Tu nombre</label><input id="reviewName" type="text" placeholder="Tu nombre o apodo"><label>Tu puntuación</label><div class="stars" id="stars" aria-label="Puntuación de 1 a 5"></div><label for="reviewText">Tu comentario</label><textarea id="reviewText" rows="4" placeholder="¿Qué te pareció tu prenda? Contanos tu experiencia 💗"></textarea><div class="sticker-picker" id="stickerPicker"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn soft" type="button" id="stickerBtn">Stickers de Kitty 🎀</button><label class="btn soft" for="reviewPhoto">Sumar foto +</label><input type="file" id="reviewPhoto" accept="image/*" hidden></div><img id="photoPreview" alt="Vista previa de tu foto" style="display:none;max-width:100%;max-height:150px;border-radius:14px;margin-bottom:12px"><button class="btn reserve" id="sendReview">Publicar reseña ♡</button><p class="review-note">Las reseñas y fotos de esta versión se guardan en este navegador. Para que aparezcan públicamente para todas las clientas, hay que conectar una base de datos y moderación.</p><p id="reviewMessage" class="hint" aria-live="polite"></p></div></div></section>
 <section class="section" id="pagos"><div class="section-head"><div><span class="kicker">Para apartar tu prenda</span><h2>¿Cómo pagar?</h2><p>Con una seña mínima de <span id="senaMinTxt"></span> por prenda queda reservada para vos.</p></div></div><div style="max-width:560px;margin:auto"><div class="panel pay"><span class="pay-tag">Transferencia</span><h3>Transferí a nuestro alias</h3><p class="hint">Desde cualquier banco o billetera virtual.</p><div class="alias-box"><div><small>Alias</small><b id="aliasText"></b></div><button class="btn soft" id="copyAlias" type="button">Copiar</button></div><p class="hint">Titular: <b id="holder"></b></p><ol class="pay-steps"><li id="payStep1"></li><li>Transferí la seña (o el total, como prefieras).</li><li>Mandanos el comprobante por WhatsApp.</li><li>Te confirmamos y tu prenda queda apartada 🎀</li></ol></div></div></section>
 <section class="section" id="como"><div class="section-head"><div><span class="kicker">Fácil y sin vueltas</span><h2>¿Cómo reservar?</h2></div></div><div class="steps"><div class="step"><div class="step-num">01</div><b>Elegí tu tesorito</b><p>Entrá a la ficha, mirá el talle, las medidas y el estado de la prenda. Cada una es única.</p></div><div class="step"><div class="step-num">02</div><b>Sumala al carrito</b><p>Podés juntar varias prendas disponibles. El carrito calcula el total automáticamente.</p></div><div class="step"><div class="step-num">03</div><b>Mandá tu reserva</b><p>Se abre WhatsApp con el detalle del pedido para coordinar disponibilidad y entrega.</p></div></div></section>
 </main>
-<footer><div class="footbrand">kittycloseth 🎀</div><p>Prendas únicas, segundas oportunidades y mucho amor.</p><div class="socials"><a class="btn soft" href="https://www.instagram.com/kittyclosetth/" target="_blank" rel="noopener">Instagram @kittyclosetth ↗</a><a class="btn soft" href="https://wa.me/5493813419890" target="_blank" rel="noopener">WhatsApp ↗</a></div><small>© kittycloseth · Hecho con cariño ♡</small></footer>
+<footer><div class="footer-kitty-stickers" id="footerKittyStickers" aria-hidden="true"></div><div class="footbrand"><img id="footerKittyLogo" alt="">kittycloseth 🎀</div><p>Prendas únicas, segundas oportunidades y mucho amor.</p><div class="socials"><a class="btn soft" href="https://www.instagram.com/kittyclosetth/" target="_blank" rel="noopener">Instagram @kittyclosetth ↗</a><a class="btn soft" href="https://wa.me/5493813419890" target="_blank" rel="noopener">WhatsApp ↗</a></div><small>© kittycloseth · Hecho con cariño ♡</small></footer>
 <a class="cart-float" href="#carrito" id="cartFloat">♡ Carrito · 0</a>
 <div class="mascot" id="mascot" role="button" tabindex="0" aria-label="Hello Kitty, tocame para saludar"><div class="bubble" id="bubble">¡Holiii! Bienvenida a Kittycloseth 🎀</div><img id="movingKitty" alt="Hello Kitty pixel art animada"></div>
 <dialog class="modal" id="productModal"><div id="modalContent"></div></dialog>
@@ -69,7 +100,7 @@ const isTaken=p=>{const e=live(p).estado;return e==='señada'||e==='vendida'||(e
 const badge=p=>{const e=live(p).estado;return isMine(p)?'✿ APARTADA PARA VOS':e==='espera'?'✿ EN ESPERA':e==='señada'?'✿ SEÑADA':e==='vendida'?'✿ VENDIDA':'✿ PIEZA ÚNICA'};
 const sena=list=>list.reduce((t,p)=>t+Math.min(p.price,SENA_MIN),0); // seña = mínima por prenda (si la prenda vale menos, es su precio)
 ['logoKitty','heroKitty','movingKitty'].forEach(id=>document.getElementById(id).src=ASSETS.kitty_logo);
-document.getElementById('princess').src=ASSETS.princess;document.getElementById('cupcake').src=ASSETS.cupcake;document.getElementById('melody').src=ASSETS.melody;
+document.getElementById('princess').src=ASSETS.princess;document.getElementById('cupcake').src=ASSETS.cupcake;document.getElementById('melody').src=ASSETS.melody;document.getElementById('kittyBrown').src=ASSETS.kitty_brownbow;document.getElementById('kittyGlasses').src=ASSETS.glasses;document.getElementById('footerKittyLogo').src=ASSETS.kitty_logo;
 let products=[
 {id:1,name:'Baby tee Moñito',category:'Remeras',price:8500,size:'S',measure:'Consultá las medidas exactas por WhatsApp.',material:'Algodón suave',colors:'Rosa, blanco',description:'Remera cortita con moñito bordado en el pecho.',emoji:'♡'},
 {id:2,name:'Falda plisada rosa',category:'Faldas',price:14000,size:'S',measure:'Consultá las medidas exactas por WhatsApp.',material:'Poliéster liviano',colors:'Rosa pastel',description:'Tableada, cintura alta, ideal para girar.',emoji:'🎀'},
@@ -83,7 +114,8 @@ let products=[
 const money=n=>'$'+Number(n).toLocaleString('es-AR');let filter='Todo',cart=[],rating=0,photo=null;
 const $=s=>document.querySelector(s);
 function renderFilters(){let cats=['Todo',...new Set(products.map(p=>p.category))];$('#filters').innerHTML=cats.map(c=>`<button class="filter ${filter===c?'active':''}" data-filter="${c}">${c}</button>`).join('')}
-function renderProducts(){renderFilters();$('#products').innerHTML=products.filter(p=>filter==='Todo'||p.category===filter).map(p=>{let added=cart.includes(p.id);return `<article class="product ${isTaken(p)?'taken':''}"><div class="product-art"><span class="unique">${badge(p)}</span>${p.thumb?`<img src="${p.thumb}" alt="${p.name}">`:p.emoji}</div><h3>${p.name}</h3><p class="meta">${p.category} · pieza de segunda mano</p><div class="price-row"><span class="price">${money(p.price)}</span><span class="size">Talle ${p.size}</span></div><button class="btn" data-detail="${p.id}">Ver detalles ♡</button></article>`}).join('')}
+const productKittySprites=['kitty_logo','kitty_bow','kitty_brownbow','glasses','cupcake'];
+function renderProducts(){renderFilters();$('#products').innerHTML=products.filter(p=>filter==='Todo'||p.category===filter).map(p=>{let added=cart.includes(p.id),sprite=productKittySprites[Math.abs(Number(p.id)||0)%productKittySprites.length];return `<article class="product ${isTaken(p)?'taken':''}"><div class="product-art"><span class="unique">${badge(p)}</span>${p.thumb?`<img src="${p.thumb}" alt="${p.name}">`:p.emoji}<img class="product-kitty-sticker" src="${ASSETS[sprite]}" alt="" aria-hidden="true"></div><h3>${p.name}</h3><p class="meta">${p.category} · pieza de segunda mano</p><div class="price-row"><span class="price">${money(p.price)}</span><span class="size">Talle ${p.size}</span></div><button class="btn" data-detail="${p.id}">Ver detalles ♡</button></article>`}).join('')}
 $('#filters').addEventListener('click',e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;renderProducts()}});
 $('#products').addEventListener('click',e=>{let id=Number(e.target.dataset.detail);if(id)openProduct(id)});
 function openProduct(id){let p=products.find(x=>x.id===id),d=$('#productModal');$('#modalContent').innerHTML=`<div class="modal-art ${p.thumb?'has-img':''}" id="modalArt">${p.thumb?`<img src="${p.thumb}" alt="${p.name}">`:p.emoji}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><p>${p.description}</p><p><b>Talle disponible:</b> ${p.size}<br><b>Material:</b> ${p.material}<br><b>Color:</b> ${p.colors}<br><b>Medidas:</b> ${p.measure}</p><p class="hint">Esta prenda es única. No se puede elegir otro talle ni agregar más de una unidad.</p><div class="modal-actions"><button class="btn soft" id="closeModal">Cerrar</button><button class="btn" id="addProduct" ${cart.includes(id)||isTaken(p)?'disabled':''}>${isTaken(p)?(live(p).estado==='espera'?'Alguien la está señando ⏳':'Ya tiene dueña 💗'):cart.includes(id)?'Ya está en el carrito':'Sumar al carrito ♡'}</button></div>`;d.showModal();loadGallery(id);$('#closeModal').onclick=()=>d.close();$('#addProduct').onclick=()=>{if(!cart.includes(id))cart.push(id);renderCart();d.close();showBubble('¡Una prendita más en tu carrito! 💗')}}
@@ -100,22 +132,84 @@ if(taken)showBubble(`¡Listo! Tus prendas quedan apartadas ${HOLD_MIN} min para 
 if(w)w.location.href=url;else location.href=url}
 catch(e){console.error(e);if(w)w.close();showBubble('No pude apartar las prendas, probá de nuevo 😿')}};
 let reviews=[];try{reviews=JSON.parse(localStorage.getItem('kc-reviews-v2')||'[]')}catch(e){}
-const kittySticker=`<img class="review-sticker" src="${ASSETS.kitty_logo}" alt="Hello Kitty">`;
-const stickerItems=[{label:'Kitty',html:kittySticker,token:'[KITTY]'},{label:'Moño',html:'🎀',token:'🎀'},{label:'Corazón',html:'💗',token:'💗'},{label:'Brillitos',html:'✨',token:'✨'},{label:'Flor',html:'🌸',token:'🌸'},{label:'Frutilla',html:'🍓',token:'🍓'},{label:'Cupcake',html:'🧁',token:'🧁'}];
-$('#stickerPicker').innerHTML=stickerItems.map(s=>`<button type="button" class="sticker" data-token="${s.token}" aria-label="${s.label}">${s.html}</button>`).join('');
+const kittySticker=key=>`<img class="review-sticker" src="${ASSETS[key]}" alt="sticker de Hello Kitty">`;
+const stickerItems=[
+{label:'Kitty clásica',asset:'kitty_logo',token:'[KITTY]'},
+{label:'Kitty moñito',asset:'kitty_bow',token:'[KITTY_MOÑO]'},
+{label:'Kitty moño marrón',asset:'kitty_brownbow',token:'[KITTY_MARRÓN]'},
+{label:'Kitty con lentes',asset:'glasses',token:'[KITTY_LENTES]'},
+{label:'Kitty cupcake',asset:'cupcake',token:'[KITTY_CUPCAKE]'},
+{label:'Moño',html:'🎀',token:'🎀'},{label:'Corazón rosa',html:'💗',token:'💗'},{label:'Corazón blanco',html:'🤍',token:'🤍'},
+{label:'Brillitos',html:'✨',token:'✨'},{label:'Flor',html:'🌸',token:'🌸'},{label:'Frutilla',html:'🍓',token:'🍓'},
+{label:'Cupcake',html:'🧁',token:'🧁'},{label:'Pastelito',html:'🍰',token:'🍰'},{label:'Estrellitas',html:'⭐',token:'⭐'},
+{label:'Burbujiitas',html:'🫧',token:'🫧'},{label:'Cartita',html:'💌',token:'💌'},{label:'Regalito',html:'🎁',token:'🎁'}
+];
+$('#stickerPicker').innerHTML=stickerItems.map(s=>`<button type="button" class="sticker" data-token="${s.token}" aria-label="${s.label}">${s.asset?kittySticker(s.asset):s.html}<span>${s.label}</span></button>`).join('');
 $('#stickerBtn').onclick=()=>$('#stickerPicker').classList.toggle('open');
 $('#stickerPicker').onclick=e=>{let token=e.target.closest('button')?.dataset.token;if(token){let t=$('#reviewText');let a=t.selectionStart,b=t.selectionEnd;t.setRangeText(token,a,b,'end');t.focus()}};
-function renderReviewText(t){return String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('[KITTY]',kittySticker)}
+function renderReviewText(t){let safe=escapeText(String(t));stickerItems.filter(s=>s.asset).forEach(s=>{safe=safe.replaceAll(s.token,kittySticker(s.asset))});return safe}
 function renderReviews(){let avg=reviews.length?(reviews.reduce((a,r)=>a+r.rating,0)/reviews.length).toFixed(1):'';$('#average').textContent=reviews.length?`★ ${avg} · ${reviews.length} reseña(s)`:'Todavía sin reseñas';$('#reviewsList').innerHTML=reviews.length?reviews.map(r=>`<article class="review"><div class="review-top"><b>${escapeText(r.name)}</b><span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span></div><small class="hint">${r.date}</small><p>${renderReviewText(r.text)}</p>${r.photo?`<img class="photo" src="${r.photo}" alt="Foto compartida por ${escapeText(r.name)}">`:''}</article>`).join(''):'<div class="empty">Todavía no hay reseñas. ¡La primera puede ser la tuya! 💗</div>'}
 function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('#stars').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-rating="${n}" aria-label="${n} estrellas">★</button>`).join('');
 $('#stars').onclick=e=>{let n=Number(e.target.dataset.rating);if(!n)return;rating=n;[...$('#stars').children].forEach(b=>b.classList.toggle('on',Number(b.dataset.rating)<=n))};
 $('#reviewPhoto').onchange=e=>{let f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return;let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let scale=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.76);$('#photoPreview').src=photo;$('#photoPreview').style.display='block'};img.src=reader.result};reader.readAsDataURL(f)};
 $('#sendReview').onclick=()=>{let text=$('#reviewText').value.trim();if(!rating||!text){$('#reviewMessage').textContent='Elegí una puntuación y escribí tu comentario 💗';return}let entry={name:$('#reviewName').value.trim()||'Clienta Kitty',rating,text,photo,date:new Date().toLocaleDateString('es-AR')};reviews.unshift(entry);try{localStorage.setItem('kc-reviews-v2',JSON.stringify(reviews))}catch(e){entry.photo=null;try{localStorage.setItem('kc-reviews-v2',JSON.stringify(reviews))}catch(e2){reviews.shift();$('#reviewMessage').textContent='No hay espacio disponible para guardar la reseña en este navegador.';return}}$('#reviewName').value='';$('#reviewText').value='';$('#reviewPhoto').value='';$('#photoPreview').style.display='none';photo=null;rating=0;[...$('#stars').children].forEach(b=>b.classList.remove('on'));$('#reviewMessage').textContent='¡Gracias por compartir tu experiencia! 🎀';renderReviews()};
-function showBubble(text){$('#bubble').textContent=text;$('#bubble').classList.add('show');clearTimeout(window.bubTimer);window.bubTimer=setTimeout(()=>$('#bubble').classList.remove('show'),4000)}
-$('#mascot').onclick=()=>{let el=$('#movingKitty');el.animate([{transform:'translateY(0)'},{transform:'translateY(-24px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:550});showBubble(['¡Holiii! Bienvenida a Kittycloseth 🎀','¿Encontraste tu prendita favorita? ♡','Un moñito para vos ✨'][Math.floor(Math.random()*3)])};
+const kittyMascotFrames=['kitty_logo','kitty_bow','kitty_brownbow','glasses','cupcake'];
+let activeKittySection='inicio',lastKittyLine='',kittyAutoTimer=null;
+const kittyTalk={
+ inicio:[
+  '¡Holiii! Bienvenida a Kittycloseth 🎀','Un moñito rosa para arrancar el día con ternura 💗',
+  'Dato del closet: cada tesorito está esperando una nueva dueña ✨','Psst… explorá tranquilita, yo te acompaño ♡',
+  'Hoy es un buen día para encontrar algo bonito 🌸'
+ ],
+ prendas:[
+  'Dato Kitty: cada prenda tiene su propio talle y medidas, porque es única 🎀',
+  'Tip: tocá “Ver detalles” para mirar material, color y medidas 💗',
+  ()=>`Ahora mismo hay ${products.filter(p=>!isTaken(p)).length} tesorito(s) disponible(s) en el closet ✨`,
+  'No te apures: mirá cada detalle antes de elegir tu favorita ♡',
+  'Una prenda única merece una ficha bien mirada 🎀'
+ ],
+ carrito:[
+  'Dato cute: podés juntar varias prendas y el total se calcula solito 💗',
+  'Cuando termines tu selección, te preparo el mensajito para WhatsApp 💌',
+  'Antes de reservar, revisá que estén todas tus prenditas favoritas ♡'
+ ],
+ resenas:[
+  '¡Qué lindo es leer experiencias de otras clientas! 💗','Una fotito de tu look puede acompañar tu reseña 📸',
+  'Tu opinión ayuda a que este closet siga creciendo con cariño 🌸','Cinco estrellitas para los momentos cute ⭐'
+ ],
+ pagos:[
+  ()=>`Dato del closet: la seña mínima es ${money(SENA_MIN)} por prenda 🎀`,
+  'Después de coordinar la reserva, podés mandar el comprobante por WhatsApp 💌',
+  'Revisá los datos de transferencia con atención antes de enviar 💗'
+ ],
+ como:[
+  'Tres pasitos: elegí, sumá al carrito y mandá tu reserva 🎀',
+  'La disponibilidad se confirma al coordinar por WhatsApp ♡',
+  'Yo me encargo de ponerle ternura al recorrido ✨'
+ ]
+};
+function randomKittyLine(){let pool=kittyTalk[activeKittySection]||kittyTalk.inicio;let candidates=pool.map(x=>typeof x==='function'?x():x).filter(x=>x!==lastKittyLine);let line=candidates[Math.floor(Math.random()*candidates.length)]||'¡Un moñito y mucho amor para vos! 🎀';lastKittyLine=line;return line}
+function swapKittyLook(){let img=$('#movingKitty'),current=img.dataset.kittyFrame||'kitty_logo';let options=kittyMascotFrames.filter(k=>k!==current);let key=options[Math.floor(Math.random()*options.length)];img.src=ASSETS[key];img.dataset.kittyFrame=key}
+function bounceKitty(){let el=$('#movingKitty');if(el.animate)el.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(-17px) rotate(-7deg)'},{transform:'translateY(0) rotate(0)'}],{duration:620,easing:'ease-out'})}
+function showBubble(text){$('#bubble').textContent=text;$('#bubble').classList.add('show');clearTimeout(window.bubTimer);window.bubTimer=setTimeout(()=>$('#bubble').classList.remove('show'),5400)}
+
+function addKittyDecorations(){
+ const sectionSprites={prendas:'kitty_bow',carrito:'cupcake',resenas:'glasses',pagos:'kitty_brownbow',como:'kitty_logo'};
+ Object.entries(sectionSprites).forEach(([id,key])=>{const heading=document.querySelector(`#${id} .section-head h2`);if(!heading)return;const img=document.createElement('img');img.className='section-kitty';img.src=ASSETS[key];img.alt='';img.setAttribute('aria-hidden','true');heading.after(img)});
+ const panelSprites=['kitty_logo','kitty_bow','kitty_brownbow','glasses','cupcake'];
+ document.querySelectorAll('.panel h3').forEach((heading,i)=>{const img=document.createElement('img');img.className='panel-kitty';img.src=ASSETS[panelSprites[i%panelSprites.length]];img.alt='';img.setAttribute('aria-hidden','true');heading.prepend(img)});
+ const strip=$('#footerKittyStickers');if(strip){['kitty_logo','kitty_bow','kitty_brownbow','glasses','cupcake'].forEach(key=>{const img=document.createElement('img');img.src=ASSETS[key];img.alt='';img.setAttribute('aria-hidden','true');strip.append(img)})}
+}
+
+function kittySpeaks(){swapKittyLook();bounceKitty();showBubble(randomKittyLine())}
+$('#mascot').onclick=kittySpeaks;
 $('#mascot').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#mascot').click()}};
-$('#heroKitty').onclick=()=>showBubble('¡Miau! Que tengas un día precioso ♡');
+$('#heroKitty').onclick=()=>{showBubble(randomKittyLine());bounceKitty()};
+const kittySectionObserver=new IntersectionObserver(entries=>{let visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible)activeKittySection=visible.target.id||'inicio'},{threshold:[.2,.4,.6]});
+document.querySelectorAll('#inicio,main .section').forEach(section=>kittySectionObserver.observe(section));
+function scheduleKittyTalk(){clearTimeout(kittyAutoTimer);kittyAutoTimer=setTimeout(()=>{if(!document.hidden)kittySpeaks();scheduleKittyTalk()},14500+Math.random()*9000)}
+
 document.addEventListener('mousemove',e=>{if(!matchMedia('(pointer:fine)').matches)return;let r=$('#movingKitty').getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.height;$('#movingKitty').style.transform=`translate(${Math.max(-3,Math.min(3,dx*3))}px,${Math.max(-3,Math.min(3,dy*3))}px)`});
 $('#menuBtn').onclick=()=>$('#navLinks').classList.toggle('open');$('#navLinks').addEventListener('click',e=>{if(e.target.tagName==='A')$('#navLinks').classList.remove('open')});
 $('#senaPct').textContent=money(SENA_MIN);$('#senaMinTxt').textContent=money(SENA_MIN);$('#aliasText').textContent=ALIAS;$('#holder').textContent=HOLDER;
@@ -141,5 +235,5 @@ return[]})}
 dbInit();
 $('#holdMsg').textContent=DB?`Al enviar la reserva, tus prendas quedan apartadas ${HOLD_MIN} min para que transfieras la seña. Si no llegás a tiempo, vuelven a estar disponibles.`:'Transferí la seña recién cuando te confirmemos que sigue disponible.';
 $('#payStep1').textContent=DB?`Enviá tu reserva: tus prendas quedan apartadas ${HOLD_MIN} min solo para vos.`:'Esperá que te confirmemos que la prenda sigue disponible.';
-renderProducts();renderCart();renderReviews();setTimeout(()=>showBubble('¡Holiii! Bienvenida a Kittycloseth 🎀'),1200);
+addKittyDecorations();renderProducts();renderCart();renderReviews();setTimeout(()=>{showBubble('¡Holiii! Bienvenida a Kittycloseth 🎀');bounceKitty()},1200);scheduleKittyTalk();
 </script></body></html>
