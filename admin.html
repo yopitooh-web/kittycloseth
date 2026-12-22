@@ -2,12 +2,19 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Panel kittycloseth</title>
 <style>
-body{font-family:system-ui,sans-serif;background:#fffafd;color:#684b5a;max-width:680px;margin:auto;padding:18px}
-h1{color:#a75e80;font-size:1.4rem}input{width:100%;padding:11px;margin:6px 0;border:1px solid #ebd2df;border-radius:12px;font:inherit}
-button{border:0;border-radius:99px;padding:8px 13px;background:#d989ad;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:2px}
-.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;background:#fff;border:1px solid #f2dce7;border-radius:16px;padding:12px;margin:8px 0}
-.st{font-size:.85rem;padding:4px 10px;border-radius:99px;background:#fdf1f6}.st.espera{background:#fff0c9}.st.señada{background:#d9f0df}.st.vendida{background:#e4e4e4}
-button.alt{background:#fff;color:#a75e80;border:1px solid #f0cfdd}
+body{font-family:system-ui,sans-serif;background:#fffafd;color:#684b5a;max-width:700px;margin:auto;padding:18px}
+h1{color:#a75e80;font-size:1.4rem}h2{color:#a75e80;font-size:1.2rem}h3{margin:18px 0 4px;font-size:1rem}
+input,select,textarea{width:100%;padding:11px;margin:4px 0;border:1px solid #ebd2df;border-radius:12px;font:inherit;background:#fff;color:inherit}
+label{display:block;margin:10px 0 2px;font-weight:600;font-size:.9rem}
+button,.pbtn{border:0;border-radius:99px;padding:8px 13px;background:#d989ad;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:2px;display:inline-block}
+button.alt,.pbtn{background:#fff;color:#a75e80;border:1px solid #f0cfdd}
+button:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #f2dce7;border-radius:16px;padding:12px;margin:8px 0}
+.info{display:flex;gap:10px;align-items:center}.thumb{width:52px;height:52px;border-radius:12px;object-fit:cover;background:#fdf1f6;display:grid;place-items:center;font-size:1.5rem}
+.st{font-size:.8rem;padding:3px 10px;border-radius:99px;background:#fdf1f6}.st.espera{background:#fff0c9}.st.señada{background:#d9f0df}.st.vendida{background:#e4e4e4}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prev{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.prev div{position:relative}.prev img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:2px solid #f2dce7}.prev .cover img{border-color:#d989ad}.prev button{position:absolute;top:-6px;right:-6px;padding:1px 8px}
+.bar{margin-bottom:8px}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -16,30 +23,79 @@ button.alt{background:#fff;color:#a75e80;border:1px solid #f0cfdd}
 <h1>Panel kittycloseth 🎀</h1>
 <p id="msg"></p>
 <div id="login"><input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><button id="go">Entrar</button></div>
-<div id="panel" hidden><button class="alt" id="out">Salir</button><p><small>Cuando verifiques la transferencia, tocá <b>Señada</b>. Si no transfirió o hubo un error, tocá <b>Liberar</b>. Las prendas en espera se liberan solas al vencer el tiempo.</small></p><div id="list"></div></div>
+<div id="panel" hidden>
+ <div class="bar"><button id="new">＋ Nueva prenda</button><button class="alt" id="seed" hidden>Cargar prendas de ejemplo</button><button class="alt" id="out">Salir</button></div>
+ <div id="view"><p><small>Cuando verifiques una transferencia, tocá <b>Señada</b>. Si no transfirió, tocá <b>Liberar</b>. Las prendas en espera se liberan solas al vencer el tiempo.</small></p><div id="list"></div></div>
+ <div id="editor" hidden>
+  <h2 id="etitle">Nueva prenda</h2>
+  <label>Nombre<input id="f-nombre" maxlength="60" placeholder="Ej: Jean mom celeste"></label>
+  <label>Tipo de prenda<select id="f-cat"></select></label>
+  <label>Precio ($)<input id="f-precio" type="number" inputmode="numeric" min="0" step="100"></label>
+  <label>Talle<input id="f-talle" list="talles" maxlength="12" placeholder="S, M, 38, Único…"></label>
+  <label>Material<input id="f-material" list="materiales" maxlength="40"></label>
+  <label>Color(es)<input id="f-colores" maxlength="60" placeholder="Ej: Celeste claro"></label>
+  <label>Descripción<textarea id="f-desc" rows="3" maxlength="300" placeholder="Detalles lindos, estado de la prenda, si tiene algo especial…"></textarea></label>
+  <h3>Medidas en cm <small>(completá solo las que correspondan)</small></h3>
+  <div id="f-medidas" class="grid"></div>
+  <label>Aclaración de medidas (opcional)<input id="f-medtxt" maxlength="80" placeholder="Ej: tiene elástico en la cintura"></label>
+  <h3>Fotos</h3>
+  <label class="pbtn" style="display:inline-block">📷 Agregar fotos<input id="f-fotos" type="file" accept="image/*" multiple hidden></label> <small>La primera es la portada (hasta 5). Tocá una foto para hacerla portada.</small>
+  <div id="f-prev" class="prev"></div>
+  <p id="emsg"></p>
+  <button id="save">Guardar</button> <button class="alt" id="cancel">Cancelar</button>
+ </div>
+</div>
+<datalist id="talles"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>Único</option></datalist>
+<datalist id="materiales"><option>Algodón</option><option>Jean</option><option>Poliéster</option><option>Lana</option><option>Hilo acrílico</option><option>Satén</option><option>Frisa</option><option>Cuero ecológico</option></datalist>
 <script>
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBJbuEL8J1WcAVSqdtGgeH9qqVzB_9KB9c",
-  authDomain: "kittycloseth-a4d27.firebaseapp.com",
-  projectId: "kittycloseth-a4d27",
-  storageBucket: "kittycloseth-a4d27.firebasestorage.app",
-  messagingSenderId: "635124286231",
-  appId: "1:635124286231:web:0bc55b70d2d71ede122d52",
-  measurementId: "G-PN7MSHXH9L"
-};
-// ← el mismo firebaseConfig que en index.html
-// Mantené esta lista igual a la de index.html: [id, nombre]
-const PRENDAS=[[1,'Baby tee Moñito'],[2,'Falda plisada rosa'],[3,'Cardigan corazones'],[4,'Buzo oversize nube'],[5,'Medias altas con moño'],[6,'Short de jean'],[7,'Vestido vichy'],[8,'Set de scrunchies']];
+const FIREBASE_CONFIG={ apiKey: "AIzaSyBJbuEL8J1WcAVSqdtGgeH9qqVzB_9KB9c", authDomain: "kittycloseth-a4d27.firebaseapp.com", projectId: "kittycloseth-a4d27", storageBucket: "kittycloseth-a4d27.firebasestorage.app", messagingSenderId: "635124286231", appId: "1:635124286231:web:0bc55b70d2d71ede122d52", measurementId: "G-PN7MSHXH9L" };
+// Medidas que se piden según el tipo de prenda (podés agregar o cambiar nombres acá)
+const TIPOS={Remeras:['Largo','Axila a axila','Manga'],Pantalones:['Cintura','Tiro','Largo','Botamanga'],Shorts:['Cintura','Tiro','Largo'],Faldas:['Cintura','Cadera','Largo'],Vestidos:['Largo','Axila a axila','Cintura'],Abrigos:['Largo','Axila a axila','Manga'],Calzado:['Largo de plantilla'],Accesorios:[],Otros:[]};
+// Prendas de ejemplo (botón "Cargar prendas de ejemplo", solo aparece si no hay ninguna)
+const EJEMPLO=[[1,'Baby tee Moñito','Remeras',8500,'S','Algodón suave','Rosa, blanco','Remera cortita con moñito bordado en el pecho.','♡'],[2,'Falda plisada rosa','Faldas',14000,'S','Poliéster liviano','Rosa pastel','Tableada, cintura alta, ideal para girar.','🎀'],[3,'Cardigan corazones','Abrigos',19500,'S','Hilo acrílico','Rosa, crema','Tejido tipo punto con corazones y botones perlados.','♡'],[4,'Buzo oversize nube','Abrigos',22000,'M','Frisa invisible','Rosa claro, gris','Súper abrigadito, con capucha y bolsillo canguro.','☁'],[5,'Medias altas con moño','Accesorios',3500,'Único','Algodón','Blanco','Medias blancas altas con moñito rosa.','🎀'],[6,'Short de jean','Shorts',15000,'S','Jean elastizado','Celeste claro','Tiro alto con bordado de estrellitas.','♡'],[7,'Vestido vichy','Vestidos',21000,'S','Algodón vichy','Rosa y blanco','Vestido de vichy rosa con volados y lazo en la espalda.','♡'],[8,'Set de scrunchies','Accesorios',2800,'Único','Satén','Rosa surtido','Pack de 3 colitas de tela en tonos rosados.','🎀']];
 const $=s=>document.querySelector(s);
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fit=(img,max,q)=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const readFile=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
 if(!FIREBASE_CONFIG||!window.firebase){$('#msg').textContent='Falta pegar FIREBASE_CONFIG en este archivo.'}else{
-firebase.initializeApp(FIREBASE_CONFIG);const auth=firebase.auth(),db=firebase.firestore();let estados={};
+firebase.initializeApp(FIREBASE_CONFIG);const auth=firebase.auth(),db=firebase.firestore();let docs={},editId=null,fotos=[];
 $('#go').onclick=()=>auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value).catch(e=>$('#msg').textContent='No pude entrar: '+e.code);
 $('#out').onclick=()=>auth.signOut();
-auth.onAuthStateChanged(u=>{$('#login').hidden=!!u;$('#panel').hidden=!u;if(u){$('#msg').textContent='';db.collection('prendas').onSnapshot(s=>{estados={};s.docs.forEach(d=>estados[d.id]=d.data());draw()},e=>$('#msg').textContent='Error: '+e.code)}});
-function draw(){$('#list').innerHTML=PRENDAS.map(([id,n])=>{const d=estados[id]||{estado:'disponible'};let e=d.estado,x='';
-if(e==='espera'){const m=Math.round((d.holdUntil-Date.now())/60000);if(m<=0)e='disponible';else x=` · ${esc(d.holdName||'')} · ${m} min`}
-return `<div class="row"><b>${esc(n)}</b><span class="st ${e}">${e}${x}</span><span><button class="alt" data-i="${id}" data-e="disponible">Liberar</button><button data-i="${id}" data-e="señada">Señada</button><button data-i="${id}" data-e="vendida">Vendida</button></span></div>`}).join('')}
-$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;db.collection('prendas').doc(b.dataset.i).set({estado:b.dataset.e,holdUntil:null,holdBy:null,holdName:null}).catch(err=>alert('No se pudo guardar: '+err.code))};
-setInterval(()=>{if(!$('#panel').hidden)draw()},30000)}
+auth.onAuthStateChanged(u=>{$('#login').hidden=!!u;$('#panel').hidden=!u;if(u){$('#msg').textContent='';db.collection('prendas').onSnapshot(s=>{docs={};s.docs.forEach(d=>docs[d.id]=d.data());$('#seed').hidden=s.size>0;draw()},e=>$('#msg').textContent='Error: '+e.code)}});
+function draw(){const ids=Object.keys(docs).sort((a,b)=>(docs[b].orden||0)-(docs[a].orden||0));
+$('#list').innerHTML=ids.length?ids.map(id=>{const d=docs[id];let e=d.estado||'disponible',x='';
+if(e==='espera'){const m=Math.round((d.holdUntil-Date.now())/60000);if(m<=0)e='disponible';else x=` · ${esc(d.holdName)} · ${m} min`}
+return `<div class="row"><div class="info">${d.thumb?`<img class="thumb" src="${esc(d.thumb)}" alt="">`:`<div class="thumb">${esc(d.emoji||'♡')}</div>`}<div><b>${esc(d.nombre)}</b><br><small>$${Number(d.precio||0).toLocaleString('es-AR')} · talle ${esc(d.talle)}</small><br><span class="st ${e}">${e}${x}</span></div></div><span><button class="alt" data-a="edit" data-i="${id}">Editar</button><button class="alt" data-a="disponible" data-i="${id}">Liberar</button><button data-a="señada" data-i="${id}">Señada</button><button data-a="vendida" data-i="${id}">Vendida</button><button class="alt" data-a="del" data-i="${id}">🗑</button></span></div>`}).join(''):'<p>Todavía no hay prendas. Tocá “＋ Nueva prenda”.</p>'}
+$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.i,a=b.dataset.a;
+if(a==='edit')return openEditor(id);
+if(a==='del'){if(!confirm('¿Eliminar "'+docs[id].nombre+'"? No se puede deshacer.'))return;const bt=db.batch();bt.delete(db.collection('prendas').doc(id));bt.delete(db.collection('fotos').doc(id));return bt.commit().catch(err=>alert('No se pudo eliminar: '+err.code))}
+db.collection('prendas').doc(id).update({estado:a,holdUntil:null,holdBy:null,holdName:null}).catch(err=>alert('No se pudo guardar: '+err.code))};
+$('#f-cat').innerHTML=Object.keys(TIPOS).map(c=>`<option>${c}</option>`).join('');
+const readMed=()=>{const o={};document.querySelectorAll('#f-medidas input').forEach(i=>{if(i.value!=='')o[i.dataset.l]=Number(i.value)});return o};
+function renderMed(v){$('#f-medidas').innerHTML=(TIPOS[$('#f-cat').value]||[]).map(l=>`<label>${l}<input type="number" inputmode="decimal" min="0" step="0.5" data-l="${l}" value="${v[l]!=null?v[l]:''}"></label>`).join('')||'<small>Este tipo no lleva medidas fijas: usá la aclaración de abajo.</small>'}
+$('#f-cat').onchange=()=>renderMed(readMed());
+function showPrev(){$('#f-prev').innerHTML=fotos.map((u,i)=>`<div class="${i?'':'cover'}"><img src="${u}" data-i="${i}" alt=""><button data-x="${i}" aria-label="Quitar foto">×</button></div>`).join('')}
+$('#f-prev').onclick=e=>{const x=e.target.dataset.x,i=e.target.dataset.i;if(x!=null){fotos.splice(+x,1);showPrev()}else if(i!=null&&+i>0){fotos.unshift(fotos.splice(+i,1)[0]);showPrev()}};
+$('#f-fotos').onchange=async e=>{for(const f of [...e.target.files]){if(fotos.length>=5){$('#emsg').textContent='Máximo 5 fotos por prenda.';break}try{fotos.push(fit(await loadImg(await readFile(f)),900,.72))}catch(err){$('#emsg').textContent='No pude leer una de las fotos.'}}e.target.value='';showPrev()};
+async function openEditor(id){editId=id||null;fotos=[];$('#emsg').textContent='';const d=id?docs[id]:{};$('#etitle').textContent=id?'Editar prenda':'Nueva prenda';
+['nombre','precio','talle','material','colores'].forEach(k=>$('#f-'+k).value=d[k]!=null?d[k]:'');$('#f-desc').value=d.descripcion||'';$('#f-medtxt').value=d.medidasTexto||'';
+$('#f-cat').value=TIPOS[d.categoria]?d.categoria:(id?'Otros':'Remeras');renderMed(d.medidas||{});
+$('#view').hidden=true;$('.bar').hidden=true;$('#editor').hidden=false;scrollTo(0,0);
+if(id){try{const s=await db.collection('fotos').doc(id).get();fotos=s.exists?(s.data().fotos||[]):[]}catch(err){}}showPrev()}
+function closeEditor(){$('#editor').hidden=true;$('#view').hidden=false;$('.bar').hidden=false}
+$('#new').onclick=()=>openEditor(null);$('#cancel').onclick=closeEditor;
+$('#save').onclick=async()=>{const g=k=>$('#f-'+k).value.trim(),nombre=g('nombre'),precio=Number(g('precio')),talle=g('talle');
+if(!nombre||!(precio>0)||!talle){$('#emsg').textContent='Completá nombre, precio y talle.';return}
+if(fotos.join('').length>900000){$('#emsg').textContent='Las fotos pesan demasiado: sacá alguna.';return}
+$('#save').disabled=true;$('#emsg').textContent='Guardando…';
+try{const thumb=fotos.length?fit(await loadImg(fotos[0]),420,.7):'';
+const base={nombre,categoria:$('#f-cat').value,precio,talle,material:g('material'),colores:g('colores'),descripcion:$('#f-desc').value.trim(),medidas:readMed(),medidasTexto:g('medtxt'),thumb};
+const id=editId||String(Date.now()),bt=db.batch(),pr=db.collection('prendas').doc(id);
+if(editId)bt.update(pr,base);else bt.set(pr,{...base,orden:Date.now(),estado:'disponible',holdUntil:null,holdBy:null,holdName:null});
+bt.set(db.collection('fotos').doc(id),{fotos});await bt.commit();closeEditor()}
+catch(err){$('#emsg').textContent='No se pudo guardar: '+(err.code||err.message)}
+$('#save').disabled=false};
+$('#seed').onclick=()=>{const bt=db.batch();EJEMPLO.forEach(([id,nombre,categoria,precio,talle,material,colores,descripcion,emoji],i)=>bt.set(db.collection('prendas').doc(String(id)),{nombre,categoria,precio,talle,material,colores,descripcion,emoji,medidas:{},medidasTexto:talle==='Único'?'Talle único.':'',thumb:'',orden:Date.now()-i,estado:'disponible',holdUntil:null,holdBy:null,holdName:null}));bt.commit().catch(err=>alert('No se pudo cargar: '+err.code))};
+setInterval(()=>{if(!$('#panel').hidden&&$('#editor').hidden)draw()},30000)}
 </script></body></html>
