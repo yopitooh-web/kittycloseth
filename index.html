@@ -48,7 +48,7 @@ footer{margin-top:70px;padding:32px 20px;text-align:center;background:#fff4f8;bo
 .panel h3{display:flex;align-items:center;gap:9px}
 .panel-kitty{width:42px;height:38px;object-fit:contain;image-rendering:pixelated;flex:none;filter:drop-shadow(0 2px 2px #d9a7bf55)}
 .product-art{isolation:isolate}
-.product-kitty-sticker{position:absolute;z-index:2;right:7px;bottom:7px;width:43px;height:39px;object-fit:contain;padding:3px;border:1px solid #f0d5e2;border-radius:12px;background:#ffffffdf;image-rendering:pixelated;filter:drop-shadow(0 2px 3px #b98aa544);animation:kittyPeek 4.8s ease-in-out infinite}
+
 .review-sticker{display:inline-block;width:44px;height:40px;object-fit:contain;vertical-align:middle;margin:0 2px;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #c997b555)}
 .sticker-picker{max-height:220px;overflow:auto}
 .sticker{display:grid;place-items:center;gap:2px;min-width:57px;min-height:60px;color:#987789;font-size:.67rem;font-weight:900;padding:5px}
@@ -67,7 +67,7 @@ footer{margin-top:70px;padding:32px 20px;text-align:center;background:#fff4f8;bo
 @keyframes kittyPeek{0%,85%,100%{transform:translateY(0) rotate(0)}90%{transform:translateY(-5px) rotate(-7deg)}95%{transform:translateY(0) rotate(7deg)}}
 @media(pointer:fine){a,button,label{cursor:inherit}}
 @media(max-width:800px){.hero-art .d-kitty-brown{left:12%;top:0}.hero-art .d-kitty-glasses{right:12%;bottom:0}.section-kitty{width:45px;height:41px}}
-@media(max-width:520px){.product-kitty-sticker{width:35px;height:33px}.section-kitty{width:40px;height:37px}.panel-kitty{width:36px;height:33px}.footer-kitty-stickers{gap:8px}.footer-kitty-stickers img{width:46px;height:42px}}
+@media(max-width:520px){.section-kitty{width:40px;height:37px}.panel-kitty{width:36px;height:33px}.footer-kitty-stickers{gap:8px}.footer-kitty-stickers img{width:46px;height:42px}}
 
 </style></head>
 <body><div class="topline"></div>
@@ -114,8 +114,7 @@ let products=[
 const money=n=>'$'+Number(n).toLocaleString('es-AR');let filter='Todo',cart=[],rating=0,photo=null;
 const $=s=>document.querySelector(s);
 function renderFilters(){let cats=['Todo',...new Set(products.map(p=>p.category))];$('#filters').innerHTML=cats.map(c=>`<button class="filter ${filter===c?'active':''}" data-filter="${c}">${c}</button>`).join('')}
-const productKittySprites=['kitty_logo','kitty_bow','kitty_brownbow','glasses','cupcake'];
-function renderProducts(){renderFilters();$('#products').innerHTML=products.filter(p=>filter==='Todo'||p.category===filter).map(p=>{let added=cart.includes(p.id),sprite=productKittySprites[Math.abs(Number(p.id)||0)%productKittySprites.length];return `<article class="product ${isTaken(p)?'taken':''}"><div class="product-art"><span class="unique">${badge(p)}</span>${p.thumb?`<img src="${p.thumb}" alt="${p.name}">`:p.emoji}<img class="product-kitty-sticker" src="${ASSETS[sprite]}" alt="" aria-hidden="true"></div><h3>${p.name}</h3><p class="meta">${p.category} · pieza de segunda mano</p><div class="price-row"><span class="price">${money(p.price)}</span><span class="size">Talle ${p.size}</span></div><button class="btn" data-detail="${p.id}">Ver detalles ♡</button></article>`}).join('')}
+function renderProducts(){renderFilters();$('#products').innerHTML=products.filter(p=>filter==='Todo'||p.category===filter).map(p=>{return `<article class="product ${isTaken(p)?'taken':''}"><div class="product-art"><span class="unique">${badge(p)}</span>${p.thumb?`<img src="${p.thumb}" alt="${p.name}">`:p.emoji}</div><h3>${p.name}</h3><p class="meta">${p.category} · pieza de segunda mano</p><div class="price-row"><span class="price">${money(p.price)}</span><span class="size">Talle ${p.size}</span></div><button class="btn" data-detail="${p.id}">Ver detalles ♡</button></article>`}).join('')}
 $('#filters').addEventListener('click',e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;renderProducts()}});
 $('#products').addEventListener('click',e=>{let id=Number(e.target.dataset.detail);if(id)openProduct(id)});
 function openProduct(id){let p=products.find(x=>x.id===id),d=$('#productModal');$('#modalContent').innerHTML=`<div class="modal-art ${p.thumb?'has-img':''}" id="modalArt">${p.thumb?`<img src="${p.thumb}" alt="${p.name}">`:p.emoji}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><p>${p.description}</p><p><b>Talle disponible:</b> ${p.size}<br><b>Material:</b> ${p.material}<br><b>Color:</b> ${p.colors}<br><b>Medidas:</b> ${p.measure}</p><p class="hint">Esta prenda es única. No se puede elegir otro talle ni agregar más de una unidad.</p><div class="modal-actions"><button class="btn soft" id="closeModal">Cerrar</button><button class="btn" id="addProduct" ${cart.includes(id)||isTaken(p)?'disabled':''}>${isTaken(p)?(live(p).estado==='espera'?'Alguien la está señando ⏳':'Ya tiene dueña 💗'):cart.includes(id)?'Ya está en el carrito':'Sumar al carrito ♡'}</button></div>`;d.showModal();loadGallery(id);$('#closeModal').onclick=()=>d.close();$('#addProduct').onclick=()=>{if(!cart.includes(id))cart.push(id);renderCart();d.close();showBubble('¡Una prendita más en tu carrito! 💗')}}
