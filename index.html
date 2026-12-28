@@ -69,6 +69,19 @@ footer{margin-top:70px;padding:32px 20px;text-align:center;background:#fff4f8;bo
 @media(max-width:800px){.hero-art .d-kitty-brown{left:12%;top:0}.hero-art .d-kitty-glasses{right:12%;bottom:0}.section-kitty{width:45px;height:41px}}
 @media(max-width:520px){.section-kitty{width:40px;height:37px}.panel-kitty{width:36px;height:33px}.footer-kitty-stickers{gap:8px}.footer-kitty-stickers img{width:46px;height:42px}}
 
+
+/* Control de música mínimo: el volumen aparece al pasar el cursor o enfocarlo. */
+.music-control{position:fixed;left:16px;bottom:18px;z-index:39;box-sizing:border-box;width:44px;height:44px;padding:4px;display:flex;align-items:center;gap:7px;overflow:hidden;border:1px solid #edcddd;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 4px 14px #b87c9930;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:width .2s ease,box-shadow .2s ease}
+.music-control:hover,.music-control:focus-within{width:130px;box-shadow:0 6px 18px #b87c9940}
+.music-toggle{width:34px;height:34px;min-width:34px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:#f6d8e6;color:#a65e7e;font-family:inherit;font-size:17px;font-weight:700;line-height:1;cursor:pointer;transition:background .18s ease,transform .18s ease}
+.music-toggle:hover{background:#efc2d6;transform:scale(1.04)}
+.music-toggle.is-playing{background:#d98eaf;color:#fff}
+.music-volume{width:0;min-width:0;height:4px;margin:0;padding:0;opacity:0;accent-color:#d98eaf;transition:width .2s ease,opacity .15s ease}
+.music-control:hover .music-volume,.music-control:focus-within .music-volume{width:70px;min-width:70px;opacity:1}
+.music-toggle:focus-visible,.music-volume:focus-visible{outline:2px solid #d98eaf;outline-offset:3px}
+@media(max-width:520px){.music-control{left:10px;bottom:12px}.music-control:focus-within{width:122px}.music-control:hover{width:44px}.music-control:focus-within .music-volume{width:62px;min-width:62px}}
+@media(prefers-reduced-motion:reduce){.music-control,.music-toggle,.music-volume{transition:none}}
+
 </style></head>
 <body><div class="topline"></div>
 <header><div class="nav"><a class="brand" href="#inicio"><img id="logoKitty" alt="Hello Kitty pixel art">kittycloseth</a><button class="menu" id="menuBtn" aria-label="Abrir menú">☰</button><nav id="navLinks"><a href="#prendas">Prendas</a><a href="#carrito">Carrito</a><a href="#resenas">Reseñas</a><a href="#como">Cómo reservar</a><a href="#pagos">Cómo pagar</a><a class="nav-ig" href="https://www.instagram.com/kittyclosetth/" target="_blank" rel="noopener">Instagram ↗</a></nav></div></header>
@@ -84,6 +97,11 @@ footer{margin-top:70px;padding:32px 20px;text-align:center;background:#fff4f8;bo
 <footer><div class="footer-kitty-stickers" id="footerKittyStickers" aria-hidden="true"></div><div class="footbrand"><img id="footerKittyLogo" alt="">kittycloseth 🎀</div><p>Prendas únicas, segundas oportunidades y mucho amor.</p><div class="socials"><a class="btn soft" href="https://www.instagram.com/kittyclosetth/" target="_blank" rel="noopener">Instagram @kittyclosetth ↗</a><a class="btn soft" href="https://wa.me/5493813419890" target="_blank" rel="noopener">WhatsApp ↗</a></div><small>© kittycloseth · Hecho con cariño ♡</small></footer>
 <a class="cart-float" href="#carrito" id="cartFloat">♡ Carrito · 0</a>
 <div class="mascot" id="mascot" role="button" tabindex="0" aria-label="Hello Kitty, tocame para saludar"><div class="bubble" id="bubble">¡Holiii! Bienvenida a Kittycloseth 🎀</div><img id="movingKitty" alt="Hello Kitty pixel art animada"></div>
+<audio id="kittyMusic" preload="auto" loop playsinline src="./kittycloseth_musica.mp3"></audio>
+<div class="music-control" id="musicControl" aria-label="Música de fondo">
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Reproducir música" aria-pressed="false" title="Reproducir música de fondo">♫</button>
+  <input class="music-volume" id="musicVolume" type="range" min="0" max="0.18" step="0.01" value="0.10" aria-label="Volumen de la música" title="Volumen">
+</div>
 <dialog class="modal" id="productModal"><div id="modalContent"></div></dialog>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -243,4 +261,96 @@ dbInit();
 $('#holdMsg').textContent=DB?`Al enviar la reserva, tus prendas quedan apartadas ${HOLD_MIN} min para que transfieras la seña. Si no llegás a tiempo, vuelven a estar disponibles.`:'Transferí la seña recién cuando te confirmemos que sigue disponible.';
 $('#payStep1').textContent=DB?`Enviá tu reserva: tus prendas quedan apartadas ${HOLD_MIN} min solo para vos.`:'Esperá que te confirmemos que la prenda sigue disponible.';
 addKittyDecorations();renderProducts();renderCart();renderReviews();setTimeout(()=>{showBubble('¡Holiii! Bienvenida a Kittycloseth 🎀');bounceKitty()},1200);scheduleKittyTalk();
+
+// Música de fondo: usa un MP3 externo limpio y comienza con la primera interacción de la clienta.
+(() => {
+  const audio = document.getElementById('kittyMusic');
+  const button = document.getElementById('musicToggle');
+  const slider = document.getElementById('musicVolume');
+  if (!audio || !button || !slider) return;
+
+  const VOLUME_KEY = 'kc-music-volume-v2';
+  const DEFAULT_VOLUME = 0.10;
+  const MAX_VOLUME = 0.18;
+  let manuallyPaused = false;
+  let hasStarted = false;
+
+  let volume = DEFAULT_VOLUME;
+  try {
+    const stored = Number(localStorage.getItem(VOLUME_KEY));
+    if (localStorage.getItem(VOLUME_KEY) !== null && Number.isFinite(stored)) {
+      volume = Math.max(0, Math.min(MAX_VOLUME, stored));
+    }
+  } catch (_) {}
+  audio.volume = volume;
+  slider.value = String(volume);
+
+  function updateButton() {
+    const playing = !audio.paused && !audio.ended;
+    button.classList.toggle('is-playing', playing);
+    button.textContent = playing ? 'Ⅱ' : '♫';
+    button.setAttribute('aria-pressed', String(playing));
+    button.setAttribute('aria-label', playing ? 'Pausar música' : 'Reproducir música');
+    button.title = playing ? 'Pausar música de fondo' : 'Reproducir música de fondo';
+  }
+
+  async function playMusic() {
+    try {
+      // Asegura que el MP3 externo esté listo antes de reproducir.
+      if (audio.readyState === 0) audio.load();
+      await audio.play();
+      hasStarted = true;
+      manuallyPaused = false;
+      updateButton();
+      return true;
+    } catch (error) {
+      updateButton();
+      button.title = 'No se pudo cargar. Verificá que kittycloseth_musica.mp3 esté junto a index.html';
+      console.warn('No se pudo reproducir la música de Kittycloseth:', error);
+      return false;
+    }
+  }
+
+  button.addEventListener('click', async (event) => {
+    event.stopPropagation();
+    if (audio.paused) {
+      manuallyPaused = false;
+      await playMusic();
+    } else {
+      manuallyPaused = true;
+      audio.pause();
+      updateButton();
+    }
+  });
+
+  slider.addEventListener('input', () => {
+    const level = Math.max(0, Math.min(MAX_VOLUME, Number(slider.value)));
+    audio.volume = level;
+    try { localStorage.setItem(VOLUME_KEY, String(level)); } catch (_) {}
+  });
+
+  // Los navegadores bloquean el autoplay sin gesto: la primera interacción con la tienda inicia la música.
+  function startAfterInteraction(event) {
+    if (event.target && event.target.closest && event.target.closest('#musicControl')) return;
+    if (hasStarted || manuallyPaused) return;
+    playMusic().then(ok => {
+      if (ok) {
+        document.removeEventListener('click', startAfterInteraction);
+        document.removeEventListener('keydown', startAfterInteraction);
+      }
+    });
+  }
+  document.addEventListener('click', startAfterInteraction);
+  document.addEventListener('keydown', startAfterInteraction);
+
+  audio.addEventListener('play', updateButton);
+  audio.addEventListener('pause', updateButton);
+  audio.addEventListener('ended', updateButton);
+  audio.addEventListener('error', () => {
+    updateButton();
+    button.title = 'No se pudo cargar. Revisá que kittycloseth_musica.mp3 esté junto a index.html';
+  });
+  updateButton();
+})();
+
 </script></body></html>
