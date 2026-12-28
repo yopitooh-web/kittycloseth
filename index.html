@@ -214,9 +214,14 @@ $('#menuBtn').onclick=()=>$('#navLinks').classList.toggle('open');$('#navLinks')
 $('#senaPct').textContent=money(SENA_MIN);$('#senaMinTxt').textContent=money(SENA_MIN);$('#aliasText').textContent=ALIAS;$('#holder').textContent=HOLDER;
 $('#copyAlias').onclick=async()=>{try{await navigator.clipboard.writeText(ALIAS);showBubble('¡Alias copiado! 💗')}catch(e){showBubble('Copialo a mano: '+ALIAS)}};
 const escP=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Las imágenes de Hello Kitty son decoración de la web, nunca fotos de prendas.
+// Se comparan los bytes de los archivos originales aunque cambie el prefijo MIME.
+const kittySpritePayloads=new Set(Object.values(ASSETS).map(src=>String(src).slice(String(src).indexOf(',')+1).replace(/\s/g,'')));
+function isKittySpritePhoto(src){if(typeof src!=='string'||!src.startsWith('data:image/'))return false;const payload=src.slice(src.indexOf(',')+1).replace(/\s/g,'');return kittySpritePayloads.has(payload)}
 function mapPrenda(id,x){const m=Object.entries(x.medidas||{}).filter(([k,v])=>v).map(([k,v])=>`${escP(k)} ${Number(v)} cm`);if(x.medidasTexto)m.push(escP(x.medidasTexto));
-return{id:Number(id),name:escP(x.nombre),category:escP(x.categoria||'Otros'),price:Number(x.precio)||0,size:escP(x.talle||'Único'),measure:m.length?m.join(' · '):'Consultá las medidas exactas por WhatsApp.',material:escP(x.material||'—'),colors:escP(x.colores||'—'),description:escP(x.descripcion),emoji:escP(x.emoji||'♡'),thumb:/^data:image\//.test(x.thumb||'')?x.thumb:'',orden:Number(x.orden)||0}}
-async function loadGallery(id){if(!DB)return;try{const sn=await DB.collection('fotos').doc(String(id)).get();const f=(sn.exists?(sn.data().fotos||[]):[]).filter(u=>/^data:image\//.test(u));if(!f.length)return;const art=$('#modalArt');if(!art)return;art.classList.add('has-img');art.innerHTML=`<img id="galMain" src="${f[0]}" alt="">`+(f.length>1?`<div class="gthumbs">${f.map((u,i)=>`<img src="${u}" data-g="${i}" alt="">`).join('')}</div>`:'');art.onclick=e=>{const i=e.target.dataset.g;if(i!=null)$('#galMain').src=f[i]}}catch(e){console.error(e)}}
+const thumb=/^data:image\//.test(x.thumb||'')&&!isKittySpritePhoto(x.thumb)?x.thumb:'';
+return{id:Number(id),name:escP(x.nombre),category:escP(x.categoria||'Otros'),price:Number(x.precio)||0,size:escP(x.talle||'Único'),measure:m.length?m.join(' · '):'Consultá las medidas exactas por WhatsApp.',material:escP(x.material||'—'),colors:escP(x.colores||'—'),description:escP(x.descripcion),emoji:escP(x.emoji||'♡'),thumb,orden:Number(x.orden)||0}}
+async function loadGallery(id){if(!DB)return;try{const sn=await DB.collection('fotos').doc(String(id)).get();const f=(sn.exists?(sn.data().fotos||[]):[]).filter(u=>/^data:image\//.test(u)&&!isKittySpritePhoto(u));if(!f.length)return;const art=$('#modalArt');if(!art)return;art.classList.add('has-img');art.innerHTML=`<img id="galMain" src="${f[0]}" alt="">`+(f.length>1?`<div class="gthumbs">${f.map((u,i)=>`<img src="${u}" data-g="${i}" alt="">`).join('')}</div>`:'');art.onclick=e=>{const i=e.target.dataset.g;if(i!=null)$('#galMain').src=f[i]}}catch(e){console.error(e)}}
 function dbInit(){
 if(!FIREBASE_CONFIG||!window.firebase)return;
 firebase.initializeApp(FIREBASE_CONFIG);DB=firebase.firestore();
