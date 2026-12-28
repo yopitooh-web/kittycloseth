@@ -114,7 +114,7 @@ let products=[
 const money=n=>'$'+Number(n).toLocaleString('es-AR');let filter='Todo',cart=[],rating=0,photo=null;
 const $=s=>document.querySelector(s);
 function renderFilters(){let cats=['Todo',...new Set(products.map(p=>p.category))];$('#filters').innerHTML=cats.map(c=>`<button class="filter ${filter===c?'active':''}" data-filter="${c}">${c}</button>`).join('')}
-function renderProducts(){renderFilters();$('#products').innerHTML=products.filter(p=>filter==='Todo'||p.category===filter).map(p=>{return `<article class="product ${isTaken(p)?'taken':''}"><div class="product-art"><span class="unique">${badge(p)}</span>${p.thumb?`<img src="${p.thumb}" alt="${p.name}">`:p.emoji}</div><h3>${p.name}</h3><p class="meta">${p.category} · pieza de segunda mano</p><div class="price-row"><span class="price">${money(p.price)}</span><span class="size">Talle ${p.size}</span></div><button class="btn" data-detail="${p.id}">Ver detalles ♡</button></article>`}).join('')}
+function renderProducts(){renderFilters();$('#products').innerHTML=products.filter(p=>filter==='Todo'||p.category===filter).map(p=>{return `<article class="product ${isTaken(p)?'taken':''}"><div class="product-art"><span class="unique">${badge(p)}</span>${p.thumb?`<img src="${p.thumb}" alt="${p.name}">`:p.emoji}</div><h3>${p.name}</h3><p class="meta">${p.category} · pieza de segunda mano</p><div class="price-row"><span class="price">${money(p.price)}</span><span class="size">Talle ${p.size}</span></div><button class="btn" data-detail="${p.id}">Ver detalles ♡</button></article>`}).join('')||'<p class="hint" style="grid-column:1/-1;text-align:center">Pronto vamos a subir prendas nuevas 💗</p>'}
 $('#filters').addEventListener('click',e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;renderProducts()}});
 $('#products').addEventListener('click',e=>{let id=Number(e.target.dataset.detail);if(id)openProduct(id)});
 function openProduct(id){let p=products.find(x=>x.id===id),d=$('#productModal');$('#modalContent').innerHTML=`<div class="modal-art ${p.thumb?'has-img':''}" id="modalArt">${p.thumb?`<img src="${p.thumb}" alt="${p.name}">`:p.emoji}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><p>${p.description}</p><p><b>Talle disponible:</b> ${p.size}<br><b>Material:</b> ${p.material}<br><b>Color:</b> ${p.colors}<br><b>Medidas:</b> ${p.measure}</p><p class="hint">Esta prenda es única. No se puede elegir otro talle ni agregar más de una unidad.</p><div class="modal-actions"><button class="btn soft" id="closeModal">Cerrar</button><button class="btn" id="addProduct" ${cart.includes(id)||isTaken(p)?'disabled':''}>${isTaken(p)?(live(p).estado==='espera'?'Alguien la está señando ⏳':'Ya tiene dueña 💗'):cart.includes(id)?'Ya está en el carrito':'Sumar al carrito ♡'}</button></div>`;d.showModal();loadGallery(id);$('#closeModal').onclick=()=>d.close();$('#addProduct').onclick=()=>{if(!cart.includes(id))cart.push(id);renderCart();d.close();showBubble('¡Una prendita más en tu carrito! 💗')}}
@@ -222,13 +222,16 @@ function mapPrenda(id,x){const m=Object.entries(x.medidas||{}).filter(([k,v])=>v
 const thumb=/^data:image\//.test(x.thumb||'')&&!isKittySpritePhoto(x.thumb)?x.thumb:'';
 return{id:Number(id),name:escP(x.nombre),category:escP(x.categoria||'Otros'),price:Number(x.precio)||0,size:escP(x.talle||'Único'),measure:m.length?m.join(' · '):'Consultá las medidas exactas por WhatsApp.',material:escP(x.material||'—'),colors:escP(x.colores||'—'),description:escP(x.descripcion),emoji:escP(x.emoji||'♡'),thumb,orden:Number(x.orden)||0}}
 async function loadGallery(id){if(!DB)return;try{const sn=await DB.collection('fotos').doc(String(id)).get();const f=(sn.exists?(sn.data().fotos||[]):[]).filter(u=>/^data:image\//.test(u)&&!isKittySpritePhoto(u));if(!f.length)return;const art=$('#modalArt');if(!art)return;art.classList.add('has-img');art.innerHTML=`<img id="galMain" src="${f[0]}" alt="">`+(f.length>1?`<div class="gthumbs">${f.map((u,i)=>`<img src="${u}" data-g="${i}" alt="">`).join('')}</div>`:'');art.onclick=e=>{const i=e.target.dataset.g;if(i!=null)$('#galMain').src=f[i]}}catch(e){console.error(e)}}
+let raw=[];
+const visiblePub=x=>{const e=x.estadoPub||'publicada';return e==='publicada'||(e==='programada'&&Number(x.publishAt)<=Date.now())};
+function rebuild(){if(raw.length){products=raw.filter(([id,x])=>visiblePub(x)).map(([id,x])=>mapPrenda(id,x)).sort((a,b)=>b.orden-a.orden)}
+cart=cart.filter(id=>{const p=products.find(x=>x.id===id);return p&&!isTaken(p)});renderCart()}
 function dbInit(){
 if(!FIREBASE_CONFIG||!window.firebase)return;
 firebase.initializeApp(FIREBASE_CONFIG);DB=firebase.firestore();
-DB.collection('prendas').onSnapshot(snap=>{estados={};const list=[];snap.docs.forEach(d=>{const x=d.data();estados[d.id]=x;if(x.nombre&&x.publicada!==false)list.push(mapPrenda(d.id,x))});if(list.length)products=list.sort((a,b)=>b.orden-a.orden);
-cart=cart.filter(id=>{const p=products.find(x=>x.id===id);return p&&!isTaken(p)});renderCart()},
+DB.collection('prendas').onSnapshot(snap=>{estados={};raw=[];snap.docs.forEach(d=>{const x=d.data();estados[d.id]=x;if(x.nombre)raw.push([d.id,x])});rebuild()},
 err=>{console.error(err);showBubble('No pude conectar con el estado de las prendas 😿')});
-setInterval(renderCart,30000)}
+setInterval(rebuild,30000)}
 async function holdPrendas(ids,name){ // devuelve los ids que ya no estaban libres (si hay alguno, no aparta nada)
 const ref=id=>DB.collection('prendas').doc(String(id));
 return DB.runTransaction(async tx=>{const snaps=await Promise.all(ids.map(id=>tx.get(ref(id)))),taken=[];
